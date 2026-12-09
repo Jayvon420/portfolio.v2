@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Oswald Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Oswald Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #090c0b;
+  --color-panel: #0f1412;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-accent: #08d665;
+  --color-accent-soft: #3df08a;
+  --color-muted: #8a948f;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-ink); color: #f1f5f3; }
+::selection { background: var(--color-accent); color: #04120a; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* Big headings */
+.display { text-transform: uppercase; font-weight: 700; line-height: 0.92; letter-spacing: 0.005em; }
+.outline-text { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.55); }
+
+/* Quiet dotted background, fades toward the bottom */
+.bg-dots {
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgb(8 214 101 / 0.1), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+/* Cursor-following glow on cards */
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(8 214 101 / 0.13), transparent 60%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+.caret { animation: caret 1.05s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 45s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caret, .marquee { animation: none; }
+}
