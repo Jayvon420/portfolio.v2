@@ -7,7 +7,7 @@ export const site = {
   socials: {
     github: "https://github.com/Jayvon420",
     facebook: "https://www.facebook.com/share/1DS3zG99dA/",
-    telegram: "https://t.me/gwenchanaImOk",
+    telegram: "https://t.me/jayvon420",
     messenger: "https://m.me/jayvon420",
   },
 };
