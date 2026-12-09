@@ -1,5 +1,5 @@
 export const site = {
-  name: "Jayvon dela Rosa",
+  name: "Jayvon Dela Rosa",
   handle: "JayVon",
   role: "Full-stack Web Developer",
   email: "delarosajayvon@gmail.com",
