@@ -31,6 +31,7 @@ export default function JourneyTimeline({ index, title, outline, items }: { inde
 function Item({ item, flip }: { item: JourneyItem; flip: boolean }) {
   const [open, setOpen] = useState(false);
   const long = item.description.length > 300;
+  const hasImages = item.images.length > 0;
   return (
     <li className="relative">
       <motion.span aria-hidden
@@ -40,7 +41,7 @@ function Item({ item, flip }: { item: JourneyItem; flip: boolean }) {
       <Reveal>
         <span className="inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent">{item.year}</span>
         <h3 className="mt-3 text-3xl font-semibold uppercase tracking-wide md:text-4xl">{item.title}</h3>
-        <div className="mt-6 grid items-center gap-8 md:grid-cols-2">
+        <div className={`mt-6 grid items-center gap-8 ${hasImages ? "md:grid-cols-2" : "max-w-3xl"}`}>
           <div className={flip ? "md:order-2" : ""}>
             <p className={`leading-relaxed text-muted ${long && !open ? "line-clamp-5" : ""}`}>{item.description}</p>
             {long && (
@@ -49,7 +50,7 @@ function Item({ item, flip }: { item: JourneyItem; flip: boolean }) {
               </button>
             )}
           </div>
-          <div className={flip ? "md:order-1" : ""}><StackedCards images={item.images} /></div>
+          {hasImages && <div className={flip ? "md:order-1" : ""}><StackedCards images={item.images} /></div>}
         </div>
       </Reveal>
     </li>

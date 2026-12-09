@@ -4,13 +4,21 @@ import { useState, useRef, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; joke?: boolean };
+
+// What the chat says when my AI server is offline (1st, 2nd, then every time after)
+const COFFEE = [
+  "Just kidding! If you want to use my local AI server, buy me some coffee ☕",
+  "Buy me coffee.",
+  "BUY MEEEE COFFEE PLEASE !!!",
+];
 
 export function ChatUI() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fails = useRef(0);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -27,14 +35,16 @@ export function ChatUI() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: conversation }),
+        body: JSON.stringify({ messages: conversation.filter((m) => !m.joke) }),
       });
       const data: { reply?: string; error?: string } = await res.json();
       if (!res.ok) throw new Error(data.error || "AI server request failed.");
       if (!data.reply) throw new Error("AI returned an empty response.");
+      fails.current = 0;
       setMessages((p) => [...p, { role: "assistant", content: data.reply! }]);
-    } catch (err) {
-      setMessages((p) => [...p, { role: "assistant", content: err instanceof Error ? err.message : "AI server did not respond. Please try again." }]);
+    } catch {
+      fails.current += 1;
+      setMessages((p) => [...p, { role: "assistant", content: COFFEE[Math.min(fails.current - 1, COFFEE.length - 1)], joke: true }]);
     } finally {
       setLoading(false);
     }

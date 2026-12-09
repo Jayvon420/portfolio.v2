@@ -1,14 +1,5 @@
-# Dependencies
-node_modules/
-
-# Next.js
-.next/
-out/
-
-# Environment variables
+node_modules
+.next
+.env*.local
 .env
-.env.*
-!.env.example
-
-# TypeScript
 next-env.d.ts

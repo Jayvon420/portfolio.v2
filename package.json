@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@fontsource-variable/oswald": "^5.3.1",
-    "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.575.0",

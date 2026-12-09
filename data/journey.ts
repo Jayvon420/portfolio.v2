@@ -23,6 +23,12 @@ export const workTimeline: JourneyItem[] = [
     images: ["/sarisari1.jpg", "/sarisari2.jpg", "/sarisari3.jpg"],
   },
   {
+    year: "Digital Printing",
+    title: "Layout Artist – Digital Printing Services",
+    description: "Worked in a digital printing shop as a layout artist, designing tarpaulin layouts for birthdays, weddings, funerals, and cake toppers, and preparing each layout in the exact size the print job required. Every order started with a conversation: understanding the occasion, the names, photos, and details the client wanted, and the mood the design needed to carry, whether a cheerful birthday backdrop or a quiet, respectful funeral tarpaulin. I learned to work quickly without losing quality, since many jobs came with tight deadlines and last-minute changes. Layout sizing taught me how a design behaves at different dimensions, from small cake toppers to large tarpaulins, including image resolution, margins, and print-ready file preparation. Along the way I built a solid foundation in design and layout: typography, color, composition, and spacing. These skills now shape how I design and structure the websites and systems I build as a web developer.",
+    images: [],
+  },
+  {
     year: "Government Experience",
     title: "System Administrator – Sangguniang Panlungsod (Davao)",
     description: "Maintained daily computer operations, system performance, and network connectivity, while also creating digital and print campaign materials for the Office of Councilor Luna Acosta. During my time in the government service, I developed a strong sense of professionalism by working alongside highly disciplined and service-oriented individuals. I had the opportunity to interact with honorable officials and LGU personnel who are dedicated to public service, which helped shape my own values and work ethic. This experience taught me that professionalism goes beyond appearance—it reflects discipline, responsibility, and integrity in daily actions. It also gave me a deeper understanding of serving people with genuine care, especially those in need, and reinforced the importance of contributing to the community. Overall, this role influenced not only my technical skills but also my perspective on life, leadership, and the meaning of public service.",
