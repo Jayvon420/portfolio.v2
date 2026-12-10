@@ -63,7 +63,7 @@ export const projects: Project[] = [
     img: "/Join2gether.png",
     link: "https://join2gether.com",
     techStack: [
-      "WordPress",
+      "WP",
       "JavaScript",
       "Custom CSS",
       "Custom Plugin Development",
