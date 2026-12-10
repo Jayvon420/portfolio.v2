@@ -62,13 +62,7 @@ export const projects: Project[] = [
     category: "BPO & Digital Solutions",
     img: "/Join2gether.png",
     link: "https://join2gether.com",
-    techStack: [
-      "WP",
-      "JavaScript",
-      "Custom CSS",
-      "Custom Plugin Development",
-      "Web Hosting",
-    ],
+    techStack: WP,
     description:
       "A corporate website for a BPO company providing customer service, call center support, digital marketing, graphic design, branding, and web development solutions for businesses.",
   },
